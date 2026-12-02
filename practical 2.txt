@@ -1,0 +1,71 @@
+practical 2
+
+wsl --install
+
+* to check the systems *
+whoami
+wsl -l -v
+
+* if wsl is not set in ubuntu type this command*
+wsl --set-default ubuntu
+
+wsl
+
+sudo apt update && sudo apt install redis-server
+
+*to start redis*
+redis-cli
+
+set example redis
+get example 	
+set mykey "this is my test key"
+get mykey
+getrange mykey 0 3
+
+
+HMSET langhash lang1 "PHP" lang2 "JavaScript" lang3 "Python"
+HGET langhash lang1
+HGET langhash lang2
+HGET langhash lang3
+HDEL langhash lang1
+HEXISTS langhash lang1
+HEXISTS langhash lang4
+HSET langhash lang4 "Golanguage"
+HGETALL langhash
+HSET user email example@gmail.com
+HSET user lang English
+HSET user gender Male
+HGETALL user
+HKEYS langhash
+LPUSH mycolor1 white black
+LRANGE mycolor1 0 -1
+LPUSH mycolor1 red blue
+LPOP mycolor1
+RPUSH mycolor white black
+RPUSH mycolor red blue
+RPOP mycolor1
+LRANGE mycolor1 -2 -1
+SADD mycolor White
+SADD mycolor Yellow Green
+SADD mycolor Red Blue Orange
+SMEMBERS mycolor
+SCARD mycolor
+SDIFF mycolor1 mycolor2
+SISMEMBER mycolor green
+SMEMBERS mycolor1
+SPOP mycolor1
+SINTER mycolor1 mycolor2
+ZADD mycolorset 1 white
+ZADD mycolorset 2 black
+ZADD mycolorset 3 red
+ZRANGE mycolorset 0 -1
+ZRANGE mycolorset 0 -1 WITHSCORES
+ZCARD mycolorset
+ZADD mycity 1 Delhi 2 London 3 Paris 4 Tokyo 5 NewYork 6 Seoul
+ZRANGE mycity 0 -1
+ZRANGE mycity 0 -1 WITHSCORES
+
+
+
+
+
