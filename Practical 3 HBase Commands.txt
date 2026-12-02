@@ -1,0 +1,82 @@
+Steps:
+• Step 1 – Extract all files from the archive
+• Step 2 – Create folders named "hbase" and "zookeeper"
+• Step 3 – Deleting line in HBase.cmd
+
+Open C:\hbase-2.2.5\bin\hbase.cmd in any text editor.
+Search for line %HEAP_SETTINGS% and remove the
+highlighted part.
+set java_arguments=%HEAP_SETTINGS%
+%HBASE_OPTS% -classpath "%CLASSPATH%" %CLASS%
+%hbase-command-arguments%
+
+• Step 4 – Adding lines in hbase-env.cmd
+Open C:\hbase-2.2.5\conf\hbase-env.cmd in any text editor.
+Add the below lines in the file after the comment session.
+set JAVA_HOME=%JAVA_HOME%
+set HBASE_CLASSPATH=%HBASE_HOME%\lib\client-facing-thirdparty\*
+set HBASE_HEAPSIZE=8000
+set HBASE_OPTS="-XX:+UseConcMarkSweepGC" "-Djava.net.preferIPv4Stack=true"
+set SERVER_GC_OPTS="-verbose:gc" "-XX:+PrintGCDetails" "-XX:+PrintGCDateStamps" % H %
+set HBASE_USE_GC_LOGFILE=true
+set HBASE_JMX_BASE="-Dcom.sun.management.jmxremote.ssl=false" "-
+Dcom.sun.management.jmxremote.authenticate=false"
+set HBASE_MASTER_OPTS=%HBASE_JMX_BASE% "-Dcom.sun.management.jmxremote.port=10101"
+set HBASE_REGIONSERVER_OPTS=%HBASE_JMX_BASE% "-Dcom.sun.management.jmxremote.port=10102"
+set HBASE_THRIFT_OPTS=%HBASE_JMX_BASE% "-Dcom.sun.management.jmxremote.port=10103"
+set HBASE_ZOOKEEPER_OPTS=%HBASE_JMX_BASE% -Dcom.sun.management.jmxremote.port=10104"
+set HBASE_REGIONSERVERS=%HBASE_HOME%\conf\regionservers
+set HBASE_LOG_DIR=%HBASE_HOME%\logs
+set HBASE_IDENT_STRING=%USERNAME%
+set HBASE_MANAGES_ZK=true
+
+• Step 5 – Adding lines in hbase-site.xml
+Open C:\hbase-2.2.5\conf\hbase-site.xml in any text editor.
+Add the below lines inside the <configuration> tag.
+<property>
+<name>hbase.rootdir</name>
+<value>file:///C:/Documents/hbase-2.2.5/hbase</value>
+</property>
+<property>
+<name>hbase.zookeeper.property.dataDir</name>
+<value>/C:/Documents/hbase-2.2.5/zookeeper</value>
+</property>
+<property>
+<name> hbase.zookeeper.quorum</name>
+<value>localhost</value>
+</property>
+
+• Step 6 – Setting Environment Variables:
+Input the following:
+• Variable name: HBASE_HOME
+• Variable Value: Put the path of the Hbase folde
+
+
+
+hbase shell
+start-hbase.cmd
+status
+version
+whoami
+
+create 'kccs', 'students'
+list
+describe 'kccs'
+disable 'kccs'
+disable_all "regex"
+enable 'kccs'
+show_filters
+drop 'kccs'
+drop_all "regex"
+
+alter 'kccs', NAME=>'teachers', VERSIONS=>5
+
+count 'kccs', CACHE=>1000
+put 'kccs',1,'students:name','Dhruv'
+put 'kccs',1,'students:roll','59'
+put 'kccs',1,'teachers:name','Mr. Naveen Pahuja'
+get 'kccs', '1'
+delete 'kccs',1,'students:roll'
+deleteall 'kccs','1'
+truncate 'kccs'
+scan 'kccs'
