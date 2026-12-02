@@ -1,0 +1,76 @@
+practical 8
+Server (Mongod.exe)
+1. Before starting the server make sure following things:
+a. Path of bin directory (located in C:\Program
+Files\MongoDB\Server\7.0\bin)
+b. Path of db directory (you must explicitly create this directory in
+C:\MSC-CS\sem-one\noSql-Practicals\data\db)
+
+ 2. Open command prompt
+
+3. Change directory :
+C:>cd C:\Program Files\MongoDB\Server\7.0\bin
+
+4. Start server:
+C:\Program Files\ ........ \bin\>mongod.exe --dbpath C:\MSCCS\semone\noSql-Practicals\data\db
+
+
+Shell (Mongosh.exe)
+1. Open new command prompt
+
+2. Change directory : C:>cd C:\ProgramFiles\MongoDB\Server\7.0\bin
+
+3. Start shell: C:\Program Files\ \bin\>mongosh.exe Import given
+files (mongoimport.exe)
+
+1. Open new command prompt
+
+2. Change directory : C:>cd C:\Program
+Files\MongoDB\Server\7.0\bin
+
+3. C:\……..\bin>mongoimport --type csv --headerline -db
+Msccs --collection movies -- file C:\MSCCS\sem-one\noSql-Practicals\movies.csv --uri
+mongodb://localhost:27017/
+
+4. C:\……..\bin>mongoimport --type csv --headerline -db
+Msccs --collection ratings ---file C:\MSCCS\sem-one\noSqlPracticals\ratings.csv --uri mongodb://localhost:27017/
+
+
+Once all the files are exported , Execute following
+commands on shell. >use Msccs 
+switched to db Msccs
+
+1. Write a MongoDB query to display all the documents in the
+collection movies. db.movies.find();
+
+Write a MongoDB query to display all the documents in the
+collection ratings. db.ratings.find();
+
+Write a MongoDB query to display the query performance.
+db.ratings.find().explain(“allPlansExecution”);
+
+ Write a MongoDB query to display all the documents having
+movieId 2356.
+db.ratings.find({movieId: 2356});
+
+Write a MongoDB query to display query performance.
+db.ratings.find({movie_id: 2356}).explain(“allPlansExecution”);
+
+Write a MongoDB query to create the index on movieId field.
+db.ratings.ensureIndex({ movie_id:1 });
+
+. Write a query to create an index with keys sorted in descending
+order. db.ratings.ensureIndex({ movie_id:-1 });
+
+Write a MongoDB query to display query performance after index.
+db.ratings.find({movie_id: 1}).explain(“allPlansExecution”);
+
+Write a MongoDB query to get list of all indexes on ratings
+collection. db.ratings.getIndexes();
+
+ Write a MongoDB query to drop index on movieId.
+db.ratings.dropIndex({ movie_id:-1 });
+
+
+.Write a MongoDB query to drop
+db.ratings.dropIndexes();
