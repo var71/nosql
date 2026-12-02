@@ -1,0 +1,79 @@
+Practical5
+ 
+start server and shell.
+Import given database file.
+Server (Mongod.exe)
+1. Before starting the server make sure following things:
+a. Path of bin directory (located in C:\Program
+Files\MongoDB\Server\7.0\bin)
+b. Path of db directory (you must explicitly create this directory
+in C:\MSC-CS\sem-one\noSql-Practicals\data\db)
+
+2. Open command prompt
+
+3. Change directory :C:>cd C:\Program
+Files\MongoDB\Server\7.0\bin
+
+4. Start server:C:\Program Files\.........\bin\>mongod.exe --dbpath C:\MSCCS\sem-one\noSql-Practicals\restaurants.json
+
+5. Shell (Mongo.exe)
+1. Open new command prompt
+2. Change directory : C:>cd C:\Program
+Files\MongoDB\Server\7.0\bin
+
+3. Start shell: C:\Program Files\ \bin\>mongo.exe Import given
+“restaurants.json” file (mongoimport.exe)
+
+1. Open new command prompt
+
+2. Change directory : C:>cd C:\Program
+Files\MongoDB\Server\7.0\bin
+
+3. C:\……..\bin>mongoimport --db rest --collection rest
+<C:\MSCCS\sem-one\noSql-Practicals/restaurants.json
+
+4. Execute following commands on shell.
+>use rest
+
+Write a MongoDB query to display
+restaurant.
+db.rest.find();
+
+fields,
+cuisine for all the documents in the collection restaurant.
+db.rest.find({},{"restaurant_id" : 1,"name":1,"borough":1,"cuisine" :1});
+
+Write a MongoDB query to display the restaurant_id, name, borough and
+the collection restaurant.
+db.rest.find({},{"restaurant_id" :1,"name":1,"borough":1,"cuisine" :1,"_id":0});
+
+Write a MongoDB query to display the restaurant_id, name, borough
+and zip code, but exclude the field _id for all the documents in the
+collection restaurant.
+db.rest.find({},{"restaurant_id" :1,"name":1,"borough":1,"address.zipcode" :1, "_id":0});
+
+
+ Write a MongoDB query to display all the restaurant which is in the
+borough Bronx. db.rest.find({"borough": "Bronx"});
+
+Write a MongoDB query to display the first 5 restaurant which is in the
+borough Bronx.
+db.rest.find({"borough": "Bronx"}).limit(5);
+
+
+Write a MongoDB query to display the next 5 restaurants after skipping
+first 5 which are in the borough Bronx.
+db.rest.find({“borough”: “Bronx”}).skip(5).limit(5);
+
+Write a MongoDB query to find the restaurants who achieved a score
+more than 90
+db.rest.find({grades : { $elemMatch:{"score":{$gt : 90}}}});
+
+
+Write a MongoDB query to find the restaurants that achieved a score,
+more than 80 but less than 100.
+db.rest.find({“grades.score":{$gt : 80 , $lt :100}});
+
+Write a MongoDB query to find the restaurants which locate in latitude
+value less than - 95.754168.
+db.rest.find({"address.coord" : {$lt : -95.754168}});
