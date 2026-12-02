@@ -1,0 +1,53 @@
+To create Database
+use MscCS
+
+To show Database
+show dbs
+
+. To create collection
+db.createCollection("
+books")
+
+To show collections
+show collections
+
+
+c) Insert sample data into the collection.
+ db.books.insert({"title":"practical mongodb","desc":"Architecting, Developing, and
+Administering MongoDB","author":["Shakuntala Edward Gupta", "Navin
+Sabharwal"],"tags":["Mongodb", "Database", "NoSQL", "Big data"],"likes":1000,"price":720})
+
+ db.books.insert({"title":"next generation databases","desc":"What every professional needs
+to know about the future of databases in a world of NoSQL and Big data","author":"Gay
+Harrison","tags":["New SQL", "Database", "NoSQL", "Big data"],"likes":700,"price":520})
+
+ db.books.insert({"title":"Beginning jQuery","desc":"From the Basics of jQuery to Writing
+your Own Plug-ins","author":"Jack Franklin","tags":["jQuery",
+"javascript"],"likes":1200,"price":500})
+
+ db.books.insert({"title":"Beginning JSON","desc":"Learn preferred data format of
+web","author":"Ben Smith","tags":["JSON", "javascript"],"likes":900,"price":950})
+
+Retrieve Data: db.books.find().pretty()
+
+
+display data from the collection using MongoDB queries
+db.books.find({"likes":{$lt:1000}},{"title":1,"likes":1})
+db.books.find({"likes":{$lte:1000}},{"title":1,"likes":1})
+db.books.find({"price":{$lte:600,$gte:500}},{"title":1,"price":1,"_id":0})
+
+
+To update data from collection
+db.books.update({"title":"Beginning JSON"},{$set:{"likes":1300}})
+
+
+To delete data from collection
+db.book.remove({"title":"learning mongodb"})
+
+
+To drop collection
+db.books.drop()
+
+
+To drop Database
+db.dropDatabase()
