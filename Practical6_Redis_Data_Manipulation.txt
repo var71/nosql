@@ -1,0 +1,11 @@
+LPUSH bikes:repairs bike:1
+LPUSH bikes:repairs bike:2
+RPOP bikes:repairs
+RPOP bikes:repairs
+LPOP bikes:repairs
+LLEN bikes:repairs
+LRANGE bikes:repairs 0 -1
+LRANGE bikes:finished 0 -1
+RPUSH bikes:repairs bike:1 bike:2 bike:3 bike:4 bike:5
+LTRIM bikes:repairs 0 2
+LRANGE bikes:repairs 0 -1

@@ -1,0 +1,8 @@
+SADD bikes:racing:france bike:1
+SADD bikes:racing:france bike:1
+SADD bikes:racing:france bike:2 bike:3
+SADD bikes:racing:usa bike:1 bike:4
+SISMEMBER bikes:racing:usa bike:1
+SISMEMBER bikes:racing:usa bike:2
+SINTER bikes:racing:france bikes:racing:usa
+SCARD bikes:racing:france
